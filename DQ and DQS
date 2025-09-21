@@ -1,0 +1,31 @@
+What “D0…D7” mean
+
+In that diagram, D0, D1, …, D7 are the 8 data beats of a BL8 burst.
+
+On a x64 bus, each beat = 8 bytes (all 8 lanes in parallel).
+
+So:
+
+D0 = first 8 bytes,
+
+D1 = next 8 bytes,
+
+…
+
+D7 = last 8 bytes → total 64 bytes per burst. ✅
+
+Edges and cycles of DQS
+
+DDR uses both edges of DQS.
+
+BL8 → 8 edges of DQS → 4 full DQS cycles. ✅
+
+Edge mapping (per lane):
+
+DQS edge #1 (rising): capture D0 (1 byte per lane → 8 bytes total).
+
+DQS edge #2 (falling): capture D1 (another 8 bytes total).
+
+…
+
+DQS edge #8: capture D7
